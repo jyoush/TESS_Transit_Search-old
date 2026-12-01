@@ -1,0 +1,5 @@
+emcee
+batman-package
+celerite2
+rebound
+radvel==1.6.7; sys_platform != "win32" or python_version < "3.13"

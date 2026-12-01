@@ -1,0 +1,50 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: intentType, datatype: string}
+# - {name: obs_collection, datatype: string}
+# - {name: provenance_name, datatype: string}
+# - {name: instrument_name, datatype: string}
+# - {name: project, datatype: string}
+# - {name: filters, datatype: string}
+# - {name: wave_region, datatype: string}
+# - {name: target_name, datatype: string}
+# - {name: target_classification, datatype: string}
+# - {name: obs_id, datatype: string}
+# - {name: s_ra, datatype: float64}
+# - {name: s_dec, datatype: float64}
+# - {name: dataproduct_type, datatype: string}
+# - {name: proposal_pi, datatype: string}
+# - {name: calib_level, datatype: int64}
+# - {name: t_min, datatype: float64}
+# - {name: t_max, datatype: float64}
+# - {name: t_exptime, datatype: float64}
+# - {name: wavelength_region, datatype: string}
+# - {name: em_min, datatype: float64}
+# - {name: em_max, datatype: float64}
+# - {name: obs_title, datatype: string}
+# - {name: t_obs_release, datatype: float64}
+# - {name: proposal_id, datatype: string}
+# - {name: proposal_type, datatype: string}
+# - {name: sequence_number, datatype: int64}
+# - {name: s_region, datatype: string}
+# - {name: jpegURL, datatype: string}
+# - {name: dataURL, datatype: string}
+# - {name: dataRights, datatype: string}
+# - {name: mtFlag, datatype: bool}
+# - {name: srcDen, datatype: float64}
+# - {name: obsid, datatype: string}
+# - {name: objID, datatype: string}
+# - {name: wave_min, datatype: float64}
+# - {name: wave_max, datatype: float64}
+# schema: astropy-2.0
+intentType obs_collection provenance_name instrument_name project filters wave_region target_name target_classification obs_id s_ra s_dec dataproduct_type proposal_pi calib_level t_min t_max t_exptime wavelength_region em_min em_max obs_title t_obs_release proposal_id proposal_type sequence_number s_region jpegURL dataURL dataRights mtFlag srcDen obsid objID wave_min wave_max
+science TESS SPOC Photometer TESS TESS Optical 164767175 "" tess2020266004630-s0030-0000000164767175-0195-s 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 59115.38909277 59141.98916561 120.0 Optical 600.0 1000.0 "" 59173.0 G03278_G03272 "" 30 "CIRCLE ICRS 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2020266004630-s0030-0000000164767175-0195-s_lc.fits PUBLIC False nan 27978255 71534060 600.0 1000.0
+science TESS SPOC Photometer TESS TESS Optical 164767175 "" tess2018263035959-s0003-0000000164767175-0123-s 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 58381.53795873842 58408.88816336806 120.0 Optical 600.0 1000.0 "" 58507.6666666 N/A "" 3 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2018263035959-s0003-0000000164767175-0123-s_lc.fits PUBLIC False nan 60918236 112884928 600.0 1000.0
+science TESS SPOC Photometer TESS TESS Optical 164767175 "" tess2018206190142-s0001-s0036-0000000164767175 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 58381.20183667824 59142.72665386574 120.0 Optical 600.0 1000.0 "" 59389.0 N/A "" 36 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2018206190142-s0001-s0036-0000000164767175-00471_dvt.fits PUBLIC False nan 61535586 116667685 600.0 1000.0
+science TESS SPOC Photometer TESS TESS OPTICAL 164767175 "" tess2025258001959-s0097-0000000164767175-0294-s 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 60933.16393050926 60987.78865003472 120.0 OPTICAL 600.0 1000.0 "" 61017.0 N/A "" 97 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2025258001959-s0097-0000000164767175-0294-s_lc.fits PUBLIC False nan 365501006 1053068043 600.0 1000.0
+science TESS SPOC Photometer TESS TESS OPTICAL 164767175 "" tess2025258001959-s0097-0000000164767175-0294-a_fast 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 60933.16393050926 60987.78888150463 20.0 OPTICAL 600.0 1000.0 "" 61017.0 N/A "" 97 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2025258001959-s0097-0000000164767175-0294-a_fast-lc.fits PUBLIC False nan 365501007 1053068045 600.0 1000.0
+science TESS SPOC Photometer TESS TESS OPTICAL 164767175 "" tess2026221103959-s0107-0000000164767175-0309-a_fast 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 61261.59224851852 61290.27850583333 20.0 OPTICAL 600.0 1000.0 "" 61314.0 N/A "" 107 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2026221103959-s0107-0000000164767175-0309-a_fast-lc.fits PUBLIC False nan 453947122 1216732989 600.0 1000.0
+science TESS SPOC Photometer TESS TESS OPTICAL 164767175 "" tess2026221103959-s0107-0000000164767175-0309-s 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 61261.604749363425 61290.277348379626 120.0 OPTICAL 600.0 1000.0 "" 61314.0 N/A "" 107 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2026221103959-s0107-0000000164767175-0309-s_lc.fits PUBLIC False nan 453947123 1216732992 600.0 1000.0
+science TESS SPOC Photometer TESS TESS OPTICAL 164767175 "" tess2026250081459-s0108-0000000164767175-0310-a_fast 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 61290.48659876158 61317.85214758102 20.0 OPTICAL 600.0 1000.0 "" 61355.0 G09123 "" 108 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2026250081459-s0108-0000000164767175-0310-a_fast-lc.fits PUBLIC False nan 455171401 1225405275 600.0 1000.0
+science TESS SPOC Photometer TESS TESS OPTICAL 164767175 "" tess2026250081459-s0108-0000000164767175-0310-s 26.2096483310017 -18.4009077127299 timeseries "Ricker, George" 3 61290.48706175926 61317.85168461806 120.0 OPTICAL 600.0 1000.0 "" 61355.0 G09123 "" 108 "CIRCLE 26.20964833 -18.40090771 0.00138889" "" mast:TESS/product/tess2026250081459-s0108-0000000164767175-0310-s_lc.fits PUBLIC False nan 455171402 1225405277 600.0 1000.0

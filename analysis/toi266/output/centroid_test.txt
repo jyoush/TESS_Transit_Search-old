@@ -1,0 +1,6 @@
+sector   3: source offset east  +18.4 +-  13.5, north  -25.3 +-  20.3 arcsec
+sector  30: source offset east  +15.5 +-  11.5, north  +23.1 +-  12.0 arcsec
+sector  97: source offset east   -6.5 +-   7.7, north   +2.4 +-  15.3 arcsec
+sector 107: source offset east  -14.4 +-  14.0, north  +13.9 +-  19.9 arcsec
+sector 108: source offset east   -1.0 +-  19.0, north   -4.9 +-  37.0 arcsec
+combined on the sky: east +0.8 +- 5.2, north +8.3 +- 7.7 arcsec; offset 8.3 arcsec (1.1 sigma); sources beyond 31 arcsec from the star excluded at 3 sigma

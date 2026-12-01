@@ -1,0 +1,293 @@
+{
+  "variants": [
+    {
+      "period": 5.839276918186197,
+      "epoch_btjd": 1387.257649223893,
+      "tref_btjd": 3366.772524489014,
+      "radius_ratio": 0.013640380500967058,
+      "impact": 0.3070972162224492,
+      "duration_hours": 3.1351793851968015,
+      "name": "main",
+      "n_points": 11979,
+      "n_events": 22,
+      "chi2": 10978.854542682382
+    },
+    {
+      "period": 5.839276979923291,
+      "epoch_btjd": 1387.257628129257,
+      "tref_btjd": 3413.486740162639,
+      "radius_ratio": 0.013291377519286817,
+      "impact": 0.21732321648540884,
+      "duration_hours": 3.129434162612582,
+      "name": "window_0.30d",
+      "n_points": 8664,
+      "n_events": 21,
+      "chi2": 8141.02960367543
+    },
+    {
+      "period": 5.83927682380299,
+      "epoch_btjd": 1387.257661482108,
+      "tref_btjd": 3366.772504751322,
+      "radius_ratio": 0.01363671468411223,
+      "impact": 0.2674536296376683,
+      "duration_hours": 3.1331890245517755,
+      "name": "window_0.50d",
+      "n_points": 14992,
+      "n_events": 22,
+      "chi2": 13411.773164715627
+    },
+    {
+      "period": 5.8392770652729755,
+      "epoch_btjd": 1387.2576780760726,
+      "tref_btjd": 3366.772603203611,
+      "radius_ratio": 0.013384523298650133,
+      "impact": 0.08812751429053649,
+      "duration_hours": 3.128360495785828,
+      "name": "quadratic_baseline",
+      "n_points": 11979,
+      "n_events": 22,
+      "chi2": 11839.290562924029
+    },
+    {
+      "period": 5.839277000369644,
+      "epoch_btjd": 1387.257703337001,
+      "tref_btjd": 3366.7726064623103,
+      "radius_ratio": 0.0137579525608665,
+      "impact": 0.0002314223433299581,
+      "duration_hours": 3.122147613666046,
+      "name": "ld_0.25_0.15",
+      "n_points": 11979,
+      "n_events": 22,
+      "chi2": 10966.932454546408
+    },
+    {
+      "period": 5.839276036032606,
+      "epoch_btjd": 1387.2574905772528,
+      "tref_btjd": 3366.7720667923063,
+      "radius_ratio": 0.013647567363950959,
+      "impact": 0.45533773152683416,
+      "duration_hours": 3.1767715189475396,
+      "name": "ld_0.55_0.25",
+      "n_points": 11979,
+      "n_events": 22,
+      "chi2": 10986.802065923199
+    },
+    {
+      "period": 5.839302524299008,
+      "epoch_btjd": 1387.2461601045322,
+      "tref_btjd": 3366.769715841896,
+      "radius_ratio": 0.012947985200302794,
+      "impact": 0.32477885648470317,
+      "duration_hours": 3.2963811257406803,
+      "name": "SAP_local_linear",
+      "n_points": 11979,
+      "n_events": 22,
+      "chi2": 10746.578013905475
+    }
+  ],
+  "sector_timing": [
+    {
+      "sector": 3,
+      "pivot_cycle": 2,
+      "oc_minutes": -2.208751732407477,
+      "minus_minutes": 14.24535978839612,
+      "plus_minutes": 12.706557334173263,
+      "map_minutes": 0.0,
+      "interval95_minutes": [
+        -31.341489308120188,
+        41.83673314999154
+      ],
+      "amplitude_at_map": 0.9058807307886535,
+      "epoch_at_fixed_period_btjd": 1387.2561153685233,
+      "note": "Phase posterior marginalized over amplitude uniform 0--4; fixed period and shape. Not an independent epoch or TTV constraint."
+    },
+    {
+      "sector": 30,
+      "pivot_cycle": 127,
+      "oc_minutes": -17.056962330926623,
+      "minus_minutes": 40.85810771463594,
+      "plus_minutes": 24.411788336570574,
+      "map_minutes": 7.200000000000006,
+      "interval95_minutes": [
+        -92.83203133935008,
+        26.65075476297765
+      ],
+      "amplitude_at_map": 0.8694524018304706,
+      "epoch_at_fixed_period_btjd": 1387.2458041111631,
+      "note": "Phase posterior marginalized over amplitude uniform 0--4; fixed period and shape. Not an independent epoch or TTV constraint."
+    },
+    {
+      "sector": 97,
+      "pivot_cycle": 441,
+      "oc_minutes": 2.0836656288392867,
+      "minus_minutes": 5.42724119884709,
+      "plus_minutes": 4.560391985823678,
+      "map_minutes": 4.680000000000004,
+      "interval95_minutes": [
+        -17.092014267070017,
+        13.888869978246438
+      ],
+      "amplitude_at_map": 1.1730992853983973,
+      "epoch_at_fixed_period_btjd": 1387.259096213913,
+      "note": "Phase posterior marginalized over amplitude uniform 0--4; fixed period and shape. Not an independent epoch or TTV constraint."
+    },
+    {
+      "sector": 107,
+      "pivot_cycle": 495,
+      "oc_minutes": 13.312293324076505,
+      "minus_minutes": 42.631630885564036,
+      "plus_minutes": 46.57992791301289,
+      "map_minutes": 55.80000000000001,
+      "interval95_minutes": [
+        -46.830138548192515,
+        89.4276878762862
+      ],
+      "amplitude_at_map": 0.9728701020386867,
+      "epoch_at_fixed_period_btjd": 1387.2668938720346,
+      "note": "Phase posterior marginalized over amplitude uniform 0--4; fixed period and shape. Not an independent epoch or TTV constraint."
+    },
+    {
+      "sector": 108,
+      "pivot_cycle": 499,
+      "oc_minutes": 8.874571643995008,
+      "minus_minutes": 17.1326305728818,
+      "plus_minutes": 23.28889479749442,
+      "map_minutes": -2.8800000000000026,
+      "interval95_minutes": [
+        -32.39916578032625,
+        55.16522163137738
+      ],
+      "amplitude_at_map": 0.9760454261141381,
+      "epoch_at_fixed_period_btjd": 1387.263812120868,
+      "note": "Phase posterior marginalized over amplitude uniform 0--4; fixed period and shape. Not an independent epoch or TTV constraint."
+    }
+  ],
+  "bootstrap": {
+    "10": {
+      "block_cadences": 5,
+      "n": 300,
+      "successes": 298,
+      "period": {
+        "median": 5.8392772707924445,
+        "minus": 1.0305669961852004e-05,
+        "plus": 1.0213839307660066e-05
+      },
+      "epoch_btjd": {
+        "median": 1387.2574829033636,
+        "minus": 0.003904221890024928,
+        "plus": 0.0035717959422072454
+      },
+      "epoch_std_days": 0.004081404284572066,
+      "covariance": [
+        [
+          1.1445214812523656e-10,
+          -3.7588609151006365e-08
+        ],
+        [
+          -3.7588609151006365e-08,
+          1.6657860934123214e-05
+        ]
+      ]
+    },
+    "30": {
+      "block_cadences": 15,
+      "n": 300,
+      "successes": 294,
+      "period": {
+        "median": 5.839276800409438,
+        "minus": 9.710917946215147e-06,
+        "plus": 9.029614826516763e-06
+      },
+      "epoch_btjd": {
+        "median": 1387.2578172699002,
+        "minus": 0.003213566388012623,
+        "plus": 0.0036725098505030473
+      },
+      "epoch_std_days": 0.004047255749703823,
+      "covariance": [
+        [
+          1.170435532939297e-10,
+          -3.624893471846839e-08
+        ],
+        [
+          -3.624893471846839e-08,
+          1.6380279103510644e-05
+        ]
+      ]
+    },
+    "60": {
+      "block_cadences": 30,
+      "n": 300,
+      "successes": 297,
+      "period": {
+        "median": 5.8392768915128785,
+        "minus": 9.254998142083082e-06,
+        "plus": 8.600504077804771e-06
+      },
+      "epoch_btjd": {
+        "median": 1387.2576376954626,
+        "minus": 0.0031407960848355287,
+        "plus": 0.003424928826689211
+      },
+      "epoch_std_days": 0.004125824135855083,
+      "covariance": [
+        [
+          1.1959894036846958e-10,
+          -3.9321670457787526e-08
+        ],
+        [
+          -3.9321670457787526e-08,
+          1.702242480000434e-05
+        ]
+      ]
+    }
+  },
+  "bootstrap_note": "Conditional on recovered alias and transit model. Residual moving blocks within contiguous local-window segments; no search false-alarm probability.",
+  "sector_fixed_amplitude_timing": [
+    {
+      "sector": 3,
+      "pivot_cycle": 2,
+      "oc_minutes": -0.1490444156972145,
+      "minus_minutes": 6.239220738405822,
+      "plus_minutes": 2.898771473735322,
+      "epoch_at_fixed_period_btjd": 1387.2575457208266,
+      "note": "Conditional common-shape timing; NOT independent global epoch precision"
+    },
+    {
+      "sector": 30,
+      "pivot_cycle": 127,
+      "oc_minutes": 7.214108451879885,
+      "minus_minutes": 11.727715447221719,
+      "plus_minutes": 2.6855280804444743,
+      "epoch_at_fixed_period_btjd": 1387.262659021429,
+      "note": "Conditional common-shape timing; NOT independent global epoch precision"
+    },
+    {
+      "sector": 97,
+      "pivot_cycle": 441,
+      "oc_minutes": 4.5673722615900685,
+      "minus_minutes": 6.909943479733893,
+      "plus_minutes": 2.2952079501383755,
+      "epoch_at_fixed_period_btjd": 1387.2608210101857,
+      "note": "Conditional common-shape timing; NOT independent global epoch precision"
+    },
+    {
+      "sector": 107,
+      "pivot_cycle": 495,
+      "oc_minutes": 55.68441866389697,
+      "minus_minutes": 4.672206179935876,
+      "plus_minutes": 6.488820761285634,
+      "epoch_at_fixed_period_btjd": 1387.2963189590762,
+      "note": "Conditional common-shape timing; NOT independent global epoch precision"
+    },
+    {
+      "sector": 108,
+      "pivot_cycle": 499,
+      "oc_minutes": -2.6916406178252763,
+      "minus_minutes": 6.871278282433488,
+      "plus_minutes": 20.700396682073812,
+      "epoch_at_fixed_period_btjd": 1387.2557800290194,
+      "note": "Conditional common-shape timing; NOT independent global epoch precision"
+    }
+  ]
+}

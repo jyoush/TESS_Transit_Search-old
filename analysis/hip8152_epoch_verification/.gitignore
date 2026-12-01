@@ -1,0 +1,7 @@
+data/
+.venv/
+output/photometry.npz
+output/fitted_cadences.csv
+download_manifest.ecsv
+bundle_inventory.json
+*.zip

@@ -1,0 +1,16 @@
+signals,gain,low,high,model,over
+catalogued,0.0532,0.0335,0.0704,gradient boosting with the network score,gradient boosting
+injected,0.0546,0.0283,0.0787,gradient boosting with the network score,gradient boosting
+weak injected,0.0779,0.0314,0.1170,gradient boosting with the network score,gradient boosting
+catalogued,-0.0591,-0.0836,-0.0237,network with diagnostic views,gradient boosting
+injected,-0.1822,-0.2267,-0.1291,network with diagnostic views,gradient boosting
+weak injected,-0.2562,-0.3092,-0.1949,network with diagnostic views,gradient boosting
+catalogued,0.0481,0.0294,0.0665,gradient boosting with the diagnostic network score,gradient boosting
+injected,0.0401,0.0165,0.0683,gradient boosting with the diagnostic network score,gradient boosting
+weak injected,0.0445,-0.0007,0.0895,gradient boosting with the diagnostic network score,gradient boosting
+catalogued,0.0883,0.0648,0.1290,network with diagnostic views,neural network
+injected,0.2180,0.1717,0.2821,network with diagnostic views,neural network
+weak injected,0.1739,0.1280,0.2347,network with diagnostic views,neural network
+catalogued,-0.0051,-0.0175,0.0108,gradient boosting with the diagnostic network score,gradient boosting with the network score
+injected,-0.0145,-0.0338,0.0111,gradient boosting with the diagnostic network score,gradient boosting with the network score
+weak injected,-0.0333,-0.0718,0.0133,gradient boosting with the diagnostic network score,gradient boosting with the network score

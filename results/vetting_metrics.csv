@@ -1,0 +1,6 @@
+model,roc_auc,average_precision,accuracy,precision,recall,false_positive_rate
+snr only,0.583172,0.703003,0.637898,0.641414,0.968726,0.930537
+logistic regression,0.883099,0.910277,0.829315,0.843503,0.896262,0.285714
+"gradient boosting, light curve only",0.903506,0.933561,0.836066,0.84753,0.903127,0.279161
+gradient boosting,0.951113,0.968234,0.885728,0.894273,0.929062,0.188729
+gradient boosting + folded views,0.941113,0.961395,0.874638,0.883857,0.92296,0.208388

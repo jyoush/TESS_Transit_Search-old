@@ -1,0 +1,12 @@
+numpy>=1.24,<3
+scipy>=1.10,<2
+astropy>=6,<8
+matplotlib>=3.7,<4
+pandas>=2,<3
+scikit-learn>=1.5.0,<2
+pytest>=9.0.3,<10
+torch>=2.13.0,<3
+xgboost>=2,<4
+lightgbm>=4.6.0,<5
+catboost>=1.2,<2
+tabm>=0.0.3,<0.1

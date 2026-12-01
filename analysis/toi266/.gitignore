@@ -1,0 +1,7 @@
+*.fits
+*.npz
+*.npy
+*_gaia_background.csv
+*_TRILEGAL.csv
+/imaging/gemini_832nm.csv
+/imaging/palomar_brgamma.csv

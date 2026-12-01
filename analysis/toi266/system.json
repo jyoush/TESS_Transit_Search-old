@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "timeStandard": "BJD_TDB",
+  "star": {
+    "name": "HIP 8152",
+    "tic": 164767175,
+    "toi": 266,
+    "status": "confirmed",
+    "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+    "mass": {
+      "value": 0.91,
+      "unit": "M_sun",
+      "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+      "status": "confirmed",
+      "uncertainty": {
+        "minus": 0.06,
+        "plus": 0.06
+      }
+    },
+    "radius": {
+      "value": 0.95,
+      "unit": "R_sun",
+      "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+      "status": "confirmed",
+      "uncertainty": {
+        "minus": 0.04,
+        "plus": 0.04
+      }
+    },
+    "effectiveTemperature": {
+      "value": 5530,
+      "unit": "K",
+      "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+      "status": "confirmed",
+      "uncertainty": {
+        "minus": 110,
+        "plus": 110
+      }
+    },
+    "rightAscension": {
+      "value": 26.2096483310017,
+      "unit": "deg",
+      "source": "MAST TESS SPOC sector 3 light-curve FITS primary header, TIC 164767175",
+      "status": "confirmed",
+      "uncertainty": null,
+      "frame": "ICRS"
+    },
+    "declination": {
+      "value": -18.4009077127299,
+      "unit": "deg",
+      "source": "MAST TESS SPOC sector 3 light-curve FITS primary header, TIC 164767175",
+      "status": "confirmed",
+      "uncertainty": null,
+      "frame": "ICRS"
+    },
+    "distance": {
+      "value": 101.694,
+      "unit": "pc",
+      "source": "NASA Exoplanet Archive Planetary Systems, HIP 8152, https://exoplanetarchive.ipac.caltech.edu/",
+      "status": "confirmed",
+      "uncertainty": {
+        "minus": 0.417,
+        "plus": 0.421
+      }
+    }
+  },
+  "planets": [
+    {
+      "id": "b",
+      "name": "HIP 8152 b",
+      "toi": "266.01",
+      "status": "confirmed",
+      "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+      "period": {
+        "value": 10.75101,
+        "unit": "d",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 6e-05,
+          "plus": 6e-05
+        }
+      },
+      "transitEpoch": {
+        "value": 2458758.62,
+        "unit": "d",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.002,
+          "plus": 0.002
+        },
+        "timeStandard": "BJD_TDB"
+      },
+      "transitDuration": {
+        "value": 2.9,
+        "unit": "h",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.1,
+          "plus": 0.1
+        }
+      },
+      "radiusRatio": {
+        "value": 0.025,
+        "unit": "dimensionless",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.001,
+          "plus": 0.001
+        }
+      },
+      "impactParameter": {
+        "value": 0.67,
+        "unit": "dimensionless",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.07,
+          "plus": 0.07
+        }
+      },
+      "scaledSemimajorAxis": {
+        "value": 20.9,
+        "unit": "dimensionless",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 1,
+          "plus": 1
+        }
+      },
+      "radius": {
+        "value": 2.56,
+        "unit": "R_earth",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.19,
+          "plus": 0.19
+        }
+      },
+      "eccentricity": {
+        "value": 0,
+        "unit": "dimensionless",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      },
+      "argumentOfPeriapsis": {
+        "value": 0,
+        "unit": "deg",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      },
+      "ascendingNode": {
+        "value": 0,
+        "unit": "deg",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "c",
+      "name": "HIP 8152 c",
+      "toi": "266.02",
+      "status": "confirmed",
+      "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+      "period": {
+        "value": 19.6053,
+        "unit": "d",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.0003,
+          "plus": 0.0003
+        }
+      },
+      "transitEpoch": {
+        "value": 2458751.195,
+        "unit": "d",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.005,
+          "plus": 0.005
+        },
+        "timeStandard": "BJD_TDB"
+      },
+      "transitDuration": {
+        "value": 4.3,
+        "unit": "h",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.3,
+          "plus": 0.3
+        }
+      },
+      "radiusRatio": {
+        "value": 0.024,
+        "unit": "dimensionless",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.001,
+          "plus": 0.001
+        }
+      },
+      "impactParameter": {
+        "value": 0.35,
+        "unit": "dimensionless",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.19,
+          "plus": 0.19
+        }
+      },
+      "scaledSemimajorAxis": {
+        "value": 31.2,
+        "unit": "dimensionless",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 1.5,
+          "plus": 1.5
+        }
+      },
+      "radius": {
+        "value": 2.48,
+        "unit": "R_earth",
+        "source": "Akana Murphy et al. (2023), https://ui.adsabs.harvard.edu/abs/2023AJ....166..153A",
+        "status": "confirmed",
+        "uncertainty": {
+          "minus": 0.19,
+          "plus": 0.19
+        }
+      },
+      "eccentricity": {
+        "value": 0,
+        "unit": "dimensionless",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      },
+      "argumentOfPeriapsis": {
+        "value": 0,
+        "unit": "deg",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      },
+      "ascendingNode": {
+        "value": 0,
+        "unit": "deg",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "candidate",
+      "name": "HIP 8152 5.84-day candidate",
+      "toi": null,
+      "status": "candidate",
+      "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+      "period": {
+        "value": 5.839278275633642,
+        "unit": "d",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 2.3548398350392574e-05,
+          "plus": 2.5568235509254578e-05
+        }
+      },
+      "transitEpoch": {
+        "value": 2458387.257678651,
+        "unit": "d",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 0.00812069208950561,
+          "plus": 0.007430053651887647
+        },
+        "timeStandard": "BJD_TDB"
+      },
+      "transitDuration": {
+        "value": 3.092205797287235,
+        "unit": "h",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 0.20414530590646818,
+          "plus": 0.16655201683572018
+        }
+      },
+      "transitDepth": {
+        "value": 195.783684190709,
+        "unit": "ppm",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 25.038342742385026,
+          "plus": 23.58859330803932
+        }
+      },
+      "radiusRatio": {
+        "value": 0.012964170592487754,
+        "unit": "dimensionless",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 0.0008538471459338462,
+          "plus": 0.0008398572700660505
+        }
+      },
+      "impactParameter": {
+        "value": 0.2873467717136737,
+        "unit": "dimensionless",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 0.1921971680010522,
+          "plus": 0.18416611255733767
+        }
+      },
+      "scaledSemimajorAxis": {
+        "value": 13.893939343379099,
+        "unit": "dimensionless",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 0.6289691679251419,
+          "plus": 0.5819369312818914
+        }
+      },
+      "radius": {
+        "value": 1.3421553439418676,
+        "unit": "R_earth",
+        "source": "analysis/toi266/output/fit.json (density prior; 16th/50th/84th percentiles)",
+        "status": "candidate",
+        "uncertainty": {
+          "minus": 0.10457795698617267,
+          "plus": 0.10598705895876437
+        }
+      },
+      "eccentricity": {
+        "value": 0,
+        "unit": "dimensionless",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      },
+      "argumentOfPeriapsis": {
+        "value": 0,
+        "unit": "deg",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      },
+      "ascendingNode": {
+        "value": 0,
+        "unit": "deg",
+        "source": "Illustrative orbit; eccentricity and orientation are not fit by this model",
+        "status": "assumed",
+        "uncertainty": null
+      }
+    }
+  ]
+}
