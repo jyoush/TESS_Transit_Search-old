@@ -90,7 +90,7 @@ out = ok & (np.abs(ph2) > 0.75 * dur) & (np.abs(ph2) < 3 * dur)
 sd = (np.mean(f[out]) - np.mean(f[ins])) * 1e6
 se = np.sqrt(np.var(f[ins]) / ins.sum() + np.var(f[out]) / out.sum()) * 1e6
 print("secondary at phase 0.5: %.0f+-%.0f ppm" % (sd, se))
-ok_s, fs = series("sap")
+_, fs = series("sap")
 ds, es, _ = depth(all_, fs)
 print("SAP depth %.0f+-%.0f" % (ds, es))
 for name in ("column", "row", "bkg"):

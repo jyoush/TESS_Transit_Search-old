@@ -6,7 +6,6 @@ import numpy as np
 
 G = 2.9591220828559e-4  # AU^3 / (solar mass day^2)
 EARTH = 3.0034896e-6  # solar masses
-YEAR = 365.25
 STAR_MASS = (0.91, 0.06)  # Akana Murphy et al. 2023, the star of the transit fit
 # Period (d), transit time (BTJD), mass (Earth masses), inclination (deg).
 # b and c: Hobson et al. 2026. Candidate: output/fit.json, with the mass of a rocky planet

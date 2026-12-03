@@ -177,10 +177,10 @@ def signal_features(lc, period, epoch, duration, star=None):
     for n in np.unique(number[inside]):
         d, e, k = box_depth(flux, inside & (number == n), sigma)
         if k >= 0.5 * duration / cadence:
-            events.append((n, d, e))
+            events.append((d, e))
     out["n_transits"] = len(events)
     if events:
-        ns, ds, es = map(np.array, zip(*events))
+        ds, es = map(np.array, zip(*events))
         out["transit_chi2"] = float(np.mean(((ds - depth) / es) ** 2))
         out["max_single_snr"] = float(np.max(ds / es))
     odd = box_depth(flux, inside & (number % 2 == 1), sigma)
