@@ -1,17 +1,12 @@
 """Machine-learning vetting of real TESS transit signals.
 
-python vet.py download   fetch the TOI catalogue and light curves, rebuild data/ (network)
-python vet.py train      cross-validate, rank open candidates, write results/ (offline)
+python vet.py download   fetch TOI light curves from MAST and rebuild features (network)
 python vet.py search     search light curves for signals with no ephemeris given (network)
 python vet.py rank       keep real, uncatalogued signals and rank them (offline; needs
                          xgboost, lightgbm, catboost)
 python vet.py check      test each candidate in sectors the search never used (network)
-python vet.py neural     compare a neural network with gradient boosting on the search
-                         signals (network: downloads their light curves; needs torch)
 python vet.py network    score every search signal with the neural network, for `rank`
                          (network: downloads their light curves; needs torch)
-python vet.py methods    try newer classifiers in place of gradient boosting on the same
-                         signals (offline; needs xgboost, lightgbm, catboost, tabm, torch)
 """
 import argparse
 import gzip
@@ -27,7 +22,7 @@ from config import SEARCH_SECTORS
 
 ROOT = Path(__file__).resolve().parent
 DATA, RESULTS = ROOT / "data", ROOT / "results"
-FEATURES, VIEWS = DATA / "toi_features.csv", DATA / "toi_views.npz"
+FEATURES = DATA / "toi_features.csv"
 CATALOGUE, SIGNALS = DATA / "toi_catalogue.csv", DATA / "search_signals.csv.gz"
 NETWORK_SCORES = DATA / "network_scores.csv.gz"
 
@@ -37,41 +32,12 @@ def download(args):
     from src.dataset import build
     DATA.mkdir(exist_ok=True)
     cache = cache_folder(args)
-    tois = tess.tidy_tois(tess.download_tois(CATALOGUE))
+    tois = tess.tidy_tois(pd.read_csv(CATALOGUE))
     print(f"{len(tois)} TOIs on {tois.tic.nunique()} stars", flush=True)
     tess.fetch_all(tess.toi_sectors(tois), tess.sector_map(DATA / "tess_sectors.json"), cache)
-    table, matrix = build(tois, cache)
+    table, _ = build(tois, cache)
     table.to_csv(FEATURES, index=False, float_format="%.6g")
-    np.savez_compressed(VIEWS, toi=table.toi.to_numpy(), views=matrix.astype(np.float16))
     print(f"{len(table)} TOIs with two-minute data; {int(table.label.notna().sum())} labelled")
-
-
-def train(args):
-    from src import vetting
-    from src.visualise import make_vetting_figures
-    RESULTS.mkdir(exist_ok=True)
-    table = pd.read_csv(FEATURES)
-    with np.load(VIEWS) as data:
-        matrix = data["views"].astype(np.float32)
-    known = table.label.notna().to_numpy()
-    labelled, open_ = table[known].reset_index(drop=True), table[~known].reset_index(drop=True)
-    predictions, importance = vetting.cross_validate_with_importance(labelled, matrix[known])
-    summary = vetting.metrics(predictions)
-    predictions.to_csv(RESULTS / "vetting_predictions.csv", index=False, float_format="%.6g")
-    summary.to_csv(RESULTS / "vetting_metrics.csv", index=False, float_format="%.6g")
-    model = vetting.fit(labelled)
-    importance.to_csv(RESULTS / "vetting_importance.csv", index=False, float_format="%.6g")
-    ranked = open_[["toi", "tic", "disposition", "period", "depth_ppm", "snr",
-                    "planet_radius_earth", "tmag"]].copy()
-    ranked.insert(3, "planet_probability", vetting.score(model, open_))
-    light = "gradient boosting, light curve only"
-    ranked.insert(4, "light_curve_probability",
-                  vetting.score(vetting.fit(labelled, model=light), open_, model=light))
-    ranked = ranked.sort_values("planet_probability", ascending=False)
-    ranked.to_csv(RESULTS / "candidate_scores.csv", index=False, float_format="%.6g")
-    make_vetting_figures(RESULTS, predictions, importance, ranked)
-    print(summary.to_string(index=False))
-    print(f"{len(labelled)} labelled signals; {len(ranked)} open candidates scored")
 
 
 def search(args):
@@ -195,10 +161,9 @@ def ranking_inputs():
 
 def rank(args):
     from src import candidates
-    from src.visualise import make_candidate_sheets, make_search_figures
     RESULTS.mkdir(exist_ok=True)
     signals, table, labelled = ranking_inputs()
-    scored, found, summary, predictions, injections = candidates.rank(signals, labelled)
+    scored, found, summary, _, injections = candidates.rank(signals, labelled)
     recovery = candidates.recovery(table, signals[signals["sample"] == "recovery"])
     columns = ["tic", "sample", "period", "epoch", "duration_hours", "depth_ppm", "snr",
                "n_transits", "sectors_used", "real_probability", "planet_probability",
@@ -212,13 +177,6 @@ def rank(args):
     recovery.to_csv(RESULTS / "search_recovery.csv", index=False, float_format="%.6g")
     summary.to_csv(RESULTS / "search_metrics.csv", index=False, float_format="%.6g")
     injections.to_csv(RESULTS / "search_injections.csv", index=False, float_format="%.3g")
-    make_search_figures(RESULTS, recovery, predictions, scored, found, injections)
-    cache = cache_folder(args)
-    if CATALOGUE.exists() and cache.exists():
-        for sheet in (RESULTS / "candidates").glob("*.png"):  # pages of an earlier list
-            sheet.unlink()
-        make_candidate_sheets(RESULTS / "candidates", found.head(args.sheets), cache,
-                              pd.read_csv(CATALOGUE))
     print(summary.to_string(index=False))
     print(f"{recovery.recovered.mean():.1%} of {len(recovery)} catalogued signals recovered; "
           f"{len(found)} uncatalogued candidates")
@@ -284,68 +242,6 @@ def check(args):
                               float_format="%.6g")
 
 
-def neural(args):
-    """Train a network on the folded flux of the signals the real-signal model learns from
-    and compare it, gradient boosting, a network that also reads the odd, even and
-    centroid views, and gradient boosting given the score of either network, on the same
-    held-out stars at the same share of null signals."""
-    from src import neural as network
-    from src.neural_data import comparison_rows, prepare_views
-    training, candidate = comparison_rows(SIGNALS)
-    cache = cache_folder(args)
-    views = prepare_views(training, candidate, SIGNALS, CATALOGUE, DATA / "tess_sectors.json",
-                          cache, args.workers, args.processes)
-    table = pd.read_csv(FEATURES)
-    metrics, predictions, scores = network.compare(
-        training, views[:-1], candidate, views[-1:], table[table.label.notna()])
-    RESULTS.mkdir(exist_ok=True)
-    metrics.to_csv(RESULTS / "neural_metrics.csv", index=False, float_format="%.6g")
-    predictions.to_csv(RESULTS / "neural_predictions.csv.gz", index=False, float_format="%.6g")
-    scores.to_csv(RESULTS / "neural_candidates.csv", index=False, float_format="%.6g")
-    kept = network.agreement(predictions, metrics)
-    kept.to_csv(RESULTS / "neural_agreement.csv", index=False)
-    gained = pd.concat([network.gain(predictions, model, over).assign(model=model, over=over)
-                        for model, over in network.GAINS], ignore_index=True)
-    gained.to_csv(RESULTS / "neural_gain.csv", index=False, float_format="%.4f")
-    for frame in (metrics, kept, gained, scores):
-        print(frame.to_string(index=False))
-
-
-def methods(args):
-    """Try newer classifiers in place of the real-signal model's gradient boosting: three
-    boosting libraries, their blend and TabM, on the same signals, inputs, held-out stars
-    and share of null signals."""
-    from src import candidates, neural, vetting
-    from src import methods as newer
-    from src.neural_data import toi_266_signal
-    signals, _, labelled = ranking_inputs()
-    training = candidates.real_training(signals)
-    names = candidates.input_names(training, labelled)
-    target = toi_266_signal(signals)
-    held_out, final, unseen = newer.compare(
-        candidates.real_inputs(training, names), training.label.to_numpy(dtype=int),
-        candidates.signal_weights(training), training.tic.to_numpy(), vetting.folds(training),
-        candidates.real_inputs(target, names), target.tic.to_numpy(), deep=not args.fast)
-    metrics = pd.DataFrame([candidates.model_row(name, training, scores)
-                            for name, scores in held_out.items()])
-    metrics = metrics.rename(columns={"sample": "model"})
-    predictions = training[["tic", "sample", "kind", "period", "snr"]].assign(**held_out)
-    gained = pd.concat([neural.gain(predictions, name, newer.USED).assign(model=name)
-                        for name in held_out if name != newer.USED], ignore_index=True)
-    scores = pd.DataFrame([dict(
-        tic=star, period=period, model=name, threshold=cut, real_probability=final[name][i],
-        passes=bool(final[name][i] >= cut), star_held_out_probability=unseen[name][i])
-        for name, cut in zip(metrics.model, metrics.threshold)
-        for i, (star, period) in enumerate(zip(target.tic, target.period))])
-    RESULTS.mkdir(exist_ok=True)
-    metrics.to_csv(RESULTS / "methods_metrics.csv", index=False, float_format="%.6g")
-    predictions.to_csv(RESULTS / "methods_predictions.csv.gz", index=False, float_format="%.6g")
-    gained.to_csv(RESULTS / "methods_gain.csv", index=False, float_format="%.4f")
-    scores.to_csv(RESULTS / "methods_candidates.csv", index=False, float_format="%.6g")
-    for frame in (metrics, gained, scores):
-        print(frame.to_string(index=False))
-
-
 def write_scores(scores, path, signals_path):
     """Save the network's scores under the digest of the signals file they were made from."""
     with gzip.open(path, "wt", newline="") as out:
@@ -387,8 +283,7 @@ def network(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("download", "train", "search", "rank", "check",
-                                            "neural", "network", "methods"))
+    parser.add_argument("command", choices=("download", "search", "network", "rank", "check"))
     parser.add_argument("--sectors", type=int, nargs="+", default=list(SEARCH_SECTORS),
                         help="sectors whose stars without a TOI are searched")
     parser.add_argument("--share", type=int, nargs=2, default=[1, 1], metavar=("K", "N"),
@@ -399,20 +294,15 @@ def main():
                         help="`search`: reuse the passes an interrupted run saved in the cache")
     parser.add_argument("--controls", type=int, default=40,
                         help="number of rejected detections `check` tests as a control")
-    parser.add_argument("--sheets", type=int, default=12,
-                        help="number of top candidates to draw (needs the light curves)")
     parser.add_argument("--workers", type=int, default=16,
-                        help="`neural`, `network`: download threads per process")
+                        help="`network`: download threads per process")
     parser.add_argument("--processes", type=int, default=4,
-                        help="`neural`, `network`: processes that download and fold")
-    parser.add_argument("--fast", action="store_true",
-                        help="`methods`: leave out TabM, which takes about an hour")
+                        help="`network`: processes that download and fold")
     parser.add_argument("--cache", help="folder for downloaded light curves (default data/cache)")
     args = parser.parse_args()
     start = perf_counter()
-    {"download": download, "train": train, "search": search, "rank": rank,
-     "check": check, "neural": neural, "network": network,
-     "methods": methods}[args.command](args)
+    {"download": download, "search": search, "network": network, "rank": rank,
+     "check": check}[args.command](args)
     print(f"Runtime: {perf_counter() - start:.2f} seconds")
 
 

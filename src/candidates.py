@@ -85,8 +85,7 @@ def signal_weights(training, use=slice(None)):
 def real_model(training, labelled, tests=True, leave_out=(), network=True, *, refit=True):
     """Fitted real-signal classifier and its held-out probabilities (grouped by star).
 
-    The classifier is XGBoost, LightGBM and CatBoost blended, which kept the most signals
-    at the same false-alarm rate of those `vet.py methods` compares.
+    The classifier averages the log-odds from XGBoost, LightGBM and CatBoost.
     Signals of the kinds in `leave_out` are scored but never trained on.
     With `refit=False`, return None in place of the full-data fit.
     """

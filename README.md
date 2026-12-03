@@ -1,67 +1,116 @@
 # TESS Transit Search
 
-A search of NASA TESS observations for planets that no catalogue lists yet. When a planet
-crosses in front of its star, the star dims slightly, and the dip repeats every orbit. This
-project looks for those repeating dips around about 49,000 stars, tests how much it can
-trust what it finds, and follows up the best candidate.
+The study searched NASA TESS light curves from **49,276 stars** for repeating dips using
+Box Least Squares (BLS), then ranked the detections with a model trained on known signals,
+injected transits, and inverted light curves. **43 uncatalogued signals** passed the ranking
+threshold; **45 detections** passed on inverted data, so a high score alone was not evidence
+of a transit.
 
-## How it works
+Six detections persisted in observations the search had not used. Of these, only the
+**5.84-day dip around HIP 8152 (TOI-266)** remained after follow-up. Its fitted depth is
+**196 ± 25 ppm**. If the dip is a transit on HIP 8152, it implies a radius of
+**1.34 ± 0.11 Earth radii**. The radial velocities do not detect it and place a 95% upper
+limit of **3.31 Earth masses** on its minimum mass. It remains an **unconfirmed transit
+candidate**.
 
-![System design](report/system-design.png)
+See the [final numbers](results/README.md) and the [TOI-266 analysis](analysis/toi266/).
 
-1. **Measure the limits first.** Fake light curves with known planets and growing noise
-   show when a dip becomes too faint to find.
-2. **Search.** Each star's light curve is cleaned up and searched for dips that repeat at a
-   steady period.
-3. **Learn what real planets look like.** A classifier trained on signals that NASA has
-   already resolved learns to tell planets from look-alikes such as eclipsing
-   binary stars.
-4. **Keep the planet-like signals.** Every new signal the search finds is scored, and the
-   ones that look most like planets are kept.
-5. **Re-test.** The candidates are checked again in observations the search never used.
+## Set up and test
 
-Fake planets added to real stars, and light curves flipped upside down, go through the same
-search to measure how often it finds a planet that is there and how often noise fools it.
+From the repository root, use Python 3.12 on Linux (on Windows, use WSL). RadVel's
+dependencies may need a C/C++ compiler and Python development headers
+(`build-essential` and `python3-dev` on Ubuntu).
 
-## Findings
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+python -m pytest -q
+```
 
-- **The search works on known planets.** It finds 87% of 3,770 signals already in NASA's
-  catalogue, and 97% of the strongest.
-- **The classifier beats a simple strength cut.** It separates planets from false
-  positives with a score of 0.95 out of 1, against 0.58 for signal strength alone.
-- **43 new signals.** The search found 43 repeating dips that no catalogue lists. Six of
-  them still show up in observations the search never saw.
-- **One looks like a planet: TOI-266.** Of those six, only one also looks like a planet
-  to the classifier: a dip every 5.84 days around a star that already has two known
-  planets. It would be a planet about 1.3 times the size of Earth. It passes every
-  false-positive test: if the dip is real, an eclipsing star is a very unlikely cause.
-- **But it is weak.** The dip is only slightly stronger than the strongest noise in the same
-  data, and a planet this small is recovered only about one time in ten.
+[`requirements.txt`](requirements.txt) pins the direct dependencies for a rerun. RadVel and
+REBOUND match the versions recorded in the numerical outputs. The original runs did not
+record every package version; the other pins specify a rerun environment, not a complete
+record of the original environments.
 
-![The 5.84-day candidate next to the two known planets of TOI-266](analysis/toi266/output/joint_fit.png)
+## Reproduce the survey and ranking
 
-*The two known planets of TOI-266 (left, centre) and the new 5.84-day signal (right), with
-the star's light folded on each period.*
+The committed TESS Objects of Interest (TOI) catalogue and sector map are snapshots used
+by the study. The committed feature, detection and neural-score tables let you run the
+paper's ranking without retrieving light curves or retraining the neural network:
 
-## Conclusion
+```sh
+python vet.py rank
+```
 
-The search found one plausible new planet but could not prove it. It
-reliably recovers planets that are already known, and its best new signal, around
-TOI-266, passes every test available in the TESS data. That signal sits so close to the
-noise that only new observations of its predicted transits, most realistically with the
-CHEOPS space telescope from August 2027, can show whether it is a real planet. The
-small planets still hiding in this data are, by nature, the ones hardest to tell from noise.
+This regenerates `results/search_metrics.csv`, `results/search_recovery.csv`,
+`results/search_injections.csv` and `results/search_candidates.csv`. The threshold in
+the CSV is unrounded. The neural-score table is tied to the exact detection table; after
+regenerating detections, regenerate the neural scores before ranking.
 
-Detailed methods and every result are in the [reports](report/).
+For an end-to-end run, start in a fresh checkout and allow substantial disk space and time
+for the MAST downloads and the search. Use the committed TOI features to preserve the
+original host list. The separate download command is available to rebuild those features
+from the same catalogue without replacing the catalogue or changing the sector map.
 
-## Data not included
+```sh
+# Optional: download the host light curves and rebuild the TOI features.
+# python vet.py download
+python vet.py search --sectors 100 101 102 103 104 105 106 107 108
+python vet.py network
+python vet.py rank
+python vet.py check
+python analysis/persisting/examine.py
+```
 
-The Gemini North speckle and Palomar adaptive-optics sensitivity curves for TOI-266
-are available from [ExoFOP](https://exofop.ipac.caltech.edu/tess/target.php?id=164767175).
-They are left out to respect the uploaders and [ExoFOP's data-use policy](https://exofop.ipac.caltech.edu/tess/pcp.php).
-They are only needed to repeat the false-positive check that uses imaging.
+`search` downloads the light curves, performs the real, inverted and injection passes,
+and writes `data/search_signals.csv.gz` and `results/search_stars.csv`. Use
+`search --resume` with the same sectors to reuse completed passes. `check` writes
+`results/search_checks.csv` with the held-out measurements. `examine.py` repeats the
+detailed checks on the five other signals that persisted. Some catalogue matches use live
+services; archive updates can change a fresh search. The included detection and score
+tables are the fixed inputs for the paper's ranking.
+
+## Reproduce the TOI-266 measurements and figures
+
+From the repository root:
+
+```sh
+(
+  cd analysis/toi266
+  python download_light_curves.py
+  python download_pixels.py
+  python prepare.py
+  python transit_tests.py > output/transit_tests.txt
+  python transit_fit.py
+  python difference_image.py
+)
+python -m analysis.toi266.paper_photometry
+python -m analysis.toi266.rv_candidate
+python -m analysis.toi266.rv_completeness
+python -m analysis.toi266.rv_residual_peak
+python -m analysis.toi266.candidate_resonance
+```
+
+The photometry fit and checks write `fit.json`, `transit_tests.txt` and `diffimg.json`
+under `analysis/toi266/output/`. The RV and resonance commands put their numerical
+results in the same directory. See the [analysis README](analysis/toi266/) for data sources
+and which output contains each measurement.
+
+| Paper figure | Paper PNG | Regenerated file in `analysis/toi266/output/` |
+| --- | --- | --- |
+| 1. TESS light curves and predicted transit times | [Light curves](results/figures/figure-1-light-curves.png) | `figure-1-light-curves.png` |
+| 2. Narrow BLS search | [Periodogram](results/figures/figure-2-bls-periodogram.png) | `figure-2-bls-periodogram.png` |
+| 3. Folded transit and fitted profile | [Transit fold](results/figures/figure-3-folded-transit.png) | `figure-3-folded-transit.png` |
+| 4. Folded velocities and upper limit | [Velocity fold](results/figures/figure-4-rv-phase.png) | `rv_candidate_phase.png` |
+| 5. Velocity injection–recovery | [Recovery map](results/figures/figure-5-rv-recovery.png) | `rv_completeness.png` |
+
+The linked PNGs are the exact paper files. The rerun commands rebuild the plots from the
+inputs and numerical analyses; formatting and small numerical differences from sampling
+or library versions are possible.
 
 ## Licence
 
-Code and text in this repository are released under the [MIT Licence](LICENSE).
-The included Keck-HIRES radial velocities for HIP 8152 are from Polanski et al. (2024, ApJS 272, 32) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code and text are released under the [MIT Licence](LICENSE). See the
+[TOI-266 data sources](analysis/toi266/#data-sources) for attribution of the included
+radial velocities.

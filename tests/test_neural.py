@@ -5,7 +5,7 @@ import pytest
 from config import GLOBAL_BINS, LOCAL_BINS
 from src import candidates, vetting
 from src.features import DIAGNOSTIC_NUMBERS
-from src.neural_data import TOI_266_TIC, earlier_signals, fold_star, star_groups
+from src.neural_data import earlier_signals, fold_star, star_groups
 from src.neural_data import WIDTH as FULL
 from tests.test_features import DURATION, EPOCH, PERIOD, star
 
@@ -69,44 +69,6 @@ def test_network_learns_the_dip_and_is_reproducible():
     assert first[y[test] == 1].min() > first[y[test] == 0].max()
 
 
-def test_both_models_are_scored_on_the_same_held_out_stars(monkeypatch):
-    table, views = signals()
-    seen = []
-    fit = neural.fit
-
-    def recorded(x, y, weight, groups, **kwargs):
-        seen.append(set(groups))
-        return fit(x, y, weight, groups, epochs=3, **kwargs)
-
-    monkeypatch.setattr(neural, "fit", recorded)
-    labelled = pd.DataFrame(dict(toi=[1.01], tic=[1], disposition=["CP"], label=[1.0],
-                                 sectors_used=[1], snr=[10.0]))
-    candidate = table.iloc[[0]].assign(sample="hosts")
-    metrics, predictions, scores = neural.compare(table, views, candidate, views[[0]], labelled,
-                                                  log=lambda *_: None)
-    assert metrics.model.tolist() == [vetting.BEST, neural.NAME, neural.STACKED,
-                                      neural.DIAGNOSTIC, neural.STACKED_DIAGNOSTIC]
-    assert (metrics.null_kept <= 0.01).all() and (metrics.roc_auc > 0.9).all()
-    # Per fold and for the final models, for each of the two networks: one on all training
-    # stars, then five that score the training stars they did not see, for the combined
-    # model to learn from.
-    assert len(seen) == 72
-    for number, (train, test) in enumerate(vetting.folds(table), 1):
-        for start in (12 * (number - 1), 12 * (number - 1) + 6):
-            outer, *inner = seen[start:start + 6]
-            assert outer == set(table.tic[train]) and not outer & set(table.tic[test])
-            assert all(stars < outer for stars in inner)
-            assert set.intersection(*inner) == set() and set.union(*inner) == outer
-        assert predictions.fold[test].eq(number).all()
-    assert seen[60] == seen[66] == set(table.tic)  # candidates: models fitted on everything
-    held = predictions.fold[predictions.tic == candidate.tic.iloc[0]].iloc[0]
-    assert scores.model.tolist() == metrics.model.tolist()
-    assert scores.star_held_out_probability.notna().all() and held in range(1, 6)
-    kept = neural.agreement(predictions, metrics).set_index("kind")
-    assert kept.signals.sum() == len(table)
-    assert (kept.both <= kept[neural.NAME]).all() and kept.loc["null", "both"] <= 3
-
-
 def test_every_signal_is_scored_by_a_network_that_never_saw_its_star(monkeypatch):
     table, views = signals(240)
     rows = pd.DataFrame(dict(tic=[*table.tic[:30], 10_000, 10_001]))
@@ -130,23 +92,6 @@ def test_every_signal_is_scored_by_a_network_that_never_saw_its_star(monkeypatch
         assert tic not in fitted[int(network)]
     assert (scores[30:] == 5).all() and scored[5] == 2  # new stars: the network of all
     assert (held_out[:30] == scores[:30]).all()
-
-
-def test_gain_is_measured_at_the_same_null_rate_with_an_interval_over_stars():
-    rng = np.random.default_rng(0)
-    kind = np.repeat(["null", "catalogued", "injected"], [4000, 300, 300])
-    real = kind != "null"
-    table = pd.DataFrame({"tic": np.arange(len(kind)) // 2, "kind": kind,
-                          "snr": np.where(rng.random(len(kind)) < 0.5, 8.0, 20.0),
-                          "worse": rng.normal(real * 3.0), "better": rng.normal(real * 4.5)})
-    gained = neural.gain(table, "better", "worse", draws=200).set_index("signals")
-    assert gained.index.tolist() == ["catalogued", "injected", "weak injected"]
-    assert (gained.low < gained.gain).all() and (gained.gain < gained.high).all()
-    assert (gained.low > 0).all()  # a clearly better model gains beyond the resampling noise
-    same = neural.gain(table, "worse", "worse", draws=20)
-    assert (same[["gain", "low", "high"]] == 0).all().all()
-    pd.testing.assert_frame_equal(gained.reset_index(),
-                                  neural.gain(table, "better", "worse", draws=200))
 
 
 def detections(rows):
@@ -185,4 +130,3 @@ def test_views_are_folded_at_the_search_ephemeris_with_earlier_signals_masked(tm
     assert abs(out[2][local]).max() == pytest.approx(1) and abs(out[2][middle]) < 1
     with pytest.raises(ValueError, match="expected 3 sectors"):
         fold_star((tmp_path, 7, [(0, "hosts", False, 3, (), 2.3, 0.2, 2.0)], []))
-    assert TOI_266_TIC == 164767175

@@ -13,7 +13,7 @@ worth an astronomer's time, and it stays a marginal, unconfirmed candidate.
 
 | Star | Period | Depth | In the list before | Most likely | Worth follow-up |
 |---|---:|---:|---|---|---|
-| TIC 164767175 (TOI-266) | 5.839 d | about 200 ppm | no (dropped earlier, now back) | small planet candidate, marginal | yes: see [`../toi266`](../toi266/README.md) |
+| TIC 164767175 (TOI-266) | 5.839 d | about 200 ppm | no (dropped earlier, now back) | unconfirmed transit candidate | yes: see [`../toi266`](../toi266/README.md) |
 | TIC 403191781 | 25.285 d | 2010 ppm | yes | eclipses of a fainter star 31 arcseconds away | no |
 | TIC 116880230 | 25.681 d | 5.2% | no | eclipsing binary: the companion is a small star | no |
 | TIC 446403723 | 0.7055 d | 132 ppm | no | faint eclipsing binary nearby, or the star's own variability | no |
@@ -27,7 +27,7 @@ half their period because it stops at 15 days: only every other event it predict
 ## What was measured
 
 `examine.py` downloads every two-minute sector, refits the ephemeris on all of them, and
-writes `output/<TIC>.json`; `figure.py` draws `output/folded.png`. It takes 5 minutes.
+writes `output/<TIC>.json`. It takes about 5 minutes.
 
 | | TIC 403191781 | TIC 116880230 | TIC 446403723 | TIC 261693614 | TIC 451134562 |
 |---|---:|---:|---:|---:|---:|
@@ -62,8 +62,6 @@ writes `output/<TIC>.json`; `figure.py` draws `output/folded.png`. It takes 5 mi
 - **Able to make the dip.** Bright enough to do so when eclipsed completely.
 - **Flipped light curve.** Detrending overshoots around a deep eclipse, so a star with
   eclipses has strong flipped peaks too; the row means little for the first two.
-
-![Folded light curves](output/folded.png)
 
 ## TIC 403191781: real dips, but not on this star
 

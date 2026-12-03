@@ -1,8 +1,0 @@
-tic,period,model,threshold,real_probability,passes,star_held_out_probability
-164767175,5.83924,gradient boosting,0.978016,0.9844,True,0.973682
-164767175,5.83924,XGBoost,0.984139,0.988039,True,0.983727
-164767175,5.83924,LightGBM,0.984324,0.992153,True,0.993675
-164767175,5.83924,CatBoost,0.981158,0.985084,True,0.983629
-164767175,5.83924,TabM,0.982957,0.980067,False,0.948539
-164767175,5.83924,"XGBoost, LightGBM and CatBoost together",0.979787,0.988809,True,0.988087
-164767175,5.83924,the three libraries and TabM together,0.978775,0.987065,True,0.982743

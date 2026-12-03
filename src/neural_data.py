@@ -16,8 +16,6 @@ from src.features import DIAGNOSTIC_NUMBERS, diagnostic_views, flatten, views
 # and row, numbers).
 WIDTH = GLOBAL_BINS + 6 * LOCAL_BINS + DIAGNOSTIC_NUMBERS
 
-TOI_266_TIC = 164767175
-TOI_266_PERIOD = 5.83924
 INJECTION_FIELDS = ('period', 'epoch', 'ratio', 'impact', 'density')
 
 
@@ -34,22 +32,6 @@ def ranking_rows(signals_path):
     signals = read_signals(signals_path)
     ranked = signals[signals['sample'].isin(['hosts', 'field']) & ~signals.inverted]
     return candidates.real_training(signals), ranked.reset_index(drop=True)
-
-
-def comparison_rows(signals_path):
-    signals = read_signals(signals_path)
-    training = candidates.real_training(signals)
-    target = toi_266_signal(signals)
-    if len(target) != 1:
-        raise ValueError(f'Expected one ungated TOI-266 candidate, found {len(target)}')
-    return training, target
-
-
-def toi_266_signal(signals):
-    """The uncatalogued TOI-266 detection on the unmasked, uninverted host-star search."""
-    return signals[(signals.tic == TOI_266_TIC) & (signals['sample'] == 'hosts')
-                   & ~signals.inverted & (signals.catalogue == '')
-                   & np.isclose(signals.period, TOI_266_PERIOD, rtol=0, atol=0.0001)]
 
 
 def earlier_signals(signals):
@@ -157,7 +139,7 @@ def fold_star(job):
 def prepare_views(training, candidate, signals, catalogue, sectors, cache,
                   workers=16, processes=4, log=print, name='neural_search_inputs.npz'):
     """Network inputs (WIDTH each) in the order of the GB training table, then of
-    `candidate` (TOI-266 for the comparison). `name` is the file in `cache` that keeps them."""
+    `candidate`. `name` is the file in `cache` that keeps them."""
     key = '.'.join(sha256(path.read_bytes()).hexdigest() for path in (signals, catalogue, sectors))
     saved = cache / name
     shape = (len(training) + len(candidate), WIDTH)

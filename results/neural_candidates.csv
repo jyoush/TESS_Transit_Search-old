@@ -1,6 +1,0 @@
-tic,period,model,threshold,real_probability,passes,star_held_out_probability
-164767175,5.83924,gradient boosting,0.978587,0.939398,False,0.950316
-164767175,5.83924,neural network,0.988872,0.888044,False,0.896758
-164767175,5.83924,gradient boosting with the network score,0.976705,0.985204,True,0.974626
-164767175,5.83924,network with diagnostic views,0.991349,0.895438,False,0.930991
-164767175,5.83924,gradient boosting with the diagnostic network score,0.980468,0.972376,False,0.969764

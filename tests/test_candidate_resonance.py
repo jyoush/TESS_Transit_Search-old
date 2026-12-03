@@ -4,6 +4,15 @@ import numpy as np
 import pytest
 
 from analysis.toi266.candidate_resonance import angles, commensurability, nearest_ratio
+from analysis.toi266.dynamics import PLANETS, orbits, system
+
+
+def test_nominal_system_starts_on_its_measured_periods():
+    pytest.importorskip("rebound")
+    sim = system(mass=dict.fromkeys(PLANETS, 1e-6),  # negligible interactions at setup
+                 ecc=dict(candidate=0.2, c=0.1), peri=dict(candidate=70, c=200))
+    assert np.allclose([orbit.P for orbit in orbits(sim)],
+                       [planet["period"] for planet in PLANETS.values()])
 
 
 @pytest.mark.parametrize(
