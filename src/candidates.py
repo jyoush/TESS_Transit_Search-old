@@ -10,7 +10,6 @@ from src.signal_tests import TEST_NAMES
 
 SEARCH_STATISTICS = ("sde", "repeat_snr", "deepest_share")
 WEAK_SNR = 10.0
-LIGHT = "gradient boosting, light curve only"
 # Score of the folded light curve from a network that never saw the star (`vet.py network`).
 NETWORK = "network_score"
 
@@ -167,8 +166,8 @@ def rank(signals, labelled, threshold=None):
     real["real_probability"] = model.predict_proba(real_inputs(real, names))[:, 1]
     frame = real.reindex(columns=labelled.columns)
     real["planet_probability"] = vetting.score(vetting.fit(labelled), frame)
-    real["light_curve_probability"] = vetting.score(vetting.fit(labelled, model=LIGHT),
-                                                    frame, model=LIGHT)
+    real["light_curve_probability"] = vetting.score(vetting.fit(labelled, stellar=False),
+                                                    frame, stellar=False)
     real["score"] = real.real_probability * real.planet_probability
     # Null detections that would have reached the candidate list had they been real data.
     null_new = training[(y == 0) & (training.catalogue == "")].assign(held_out=held_out[

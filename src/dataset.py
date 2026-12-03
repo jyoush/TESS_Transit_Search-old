@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from src.features import flatten, signal_features, views
+from src.features import flatten, signal_features
 from src.tess import load_target
 
 STAR = ("tmag", "teff", "logg", "rstar", "mstar")
@@ -10,7 +10,7 @@ KEYS = ("toi", "tic", "disposition", "label")
 
 
 def toi_rows(cache, tic, group):
-    """Features and folded views for every catalogued signal on one star."""
+    """Features for every catalogued signal on one star."""
     target = load_target(cache, tic)
     if target is None:
         return []
@@ -25,17 +25,14 @@ def toi_rows(cache, tic, group):
         row.update(signal_features(lc, r.period, r.epoch, r.duration, star))
         if row["n_in_transit"] == 0:
             continue
-        rows.append((row, views(lc["time"], lc["flux"], r.period, r.epoch, r.duration)))
+        rows.append(row)
     return rows
 
 
 def build(tois, cache, jobs=-1):
-    """Feature table and view matrix for every TOI with two-minute data in the cache."""
+    """Feature table for every TOI with two-minute data in the cache."""
     groups = [(tic, group) for tic, group in tois.groupby("tic")]
     results = Parallel(n_jobs=jobs, batch_size=16)(
         delayed(toi_rows)(cache, tic, group) for tic, group in groups)
-    rows = [row for result in results for row in result]
-    table = pd.DataFrame([row for row, _ in rows])
-    matrix = np.array([view for _, view in rows], dtype=np.float32)
-    order = np.argsort(table.toi.to_numpy(), kind="stable")
-    return table.iloc[order].reset_index(drop=True), matrix[order]
+    table = pd.DataFrame(row for result in results for row in result)
+    return table.sort_values("toi", kind="stable", ignore_index=True)

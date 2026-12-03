@@ -20,7 +20,7 @@ def test_download_uses_frozen_catalogue_and_sector_map(tmp_path, monkeypatch):
     monkeypatch.setattr(tess, "tidy_tois", lambda raw: raw)
     calls = []
     monkeypatch.setattr(tess, "fetch_all", lambda *args: calls.append(args))
-    monkeypatch.setattr(dataset, "build", lambda tois, cache: (tois, None))
+    monkeypatch.setattr(dataset, "build", lambda tois, cache: tois)
     vet.download(SimpleNamespace(cache=str(cache)))
     assert calls == [({164767175: [3, 30]}, {3: ("2018263035959", "0123")}, cache)]
     assert pd.read_csv(features).tic.tolist() == [164767175]

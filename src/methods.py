@@ -28,25 +28,17 @@ def catboost():
                               random_seed=CV_SEED, verbose=0, allow_writing_files=False)
 
 
-LIBRARIES = {"XGBoost": xgboost, "LightGBM": lightgbm, "CatBoost": catboost}
-
-
 def blended(scores):
     """One probability from several: the mean of their log-odds."""
     return expit(np.mean([logit(np.clip(s, 1e-9, 1 - 1e-9)) for s in scores], axis=0))
 
 
-BLENDED = tuple(LIBRARIES.values())
-
-
 class Blend:
     """Classifiers fitted on the same rows and blended; stands in for one estimator."""
 
-    def __init__(self, factories=BLENDED):
-        self.factories = factories
-
     def fit(self, x, y, sample_weight=None):
-        self.models = [make().fit(x, y, sample_weight=sample_weight) for make in self.factories]
+        self.models = [make().fit(x, y, sample_weight=sample_weight)
+                       for make in (xgboost, lightgbm, catboost)]
         return self
 
     def predict_proba(self, x):

@@ -1,12 +1,8 @@
 """Build the five-sector data set for TIC 164767175 from the raw SPOC files."""
 
-import sys
 import numpy as np
-from pathlib import Path
 from astropy.io import fits
 
-R = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(R))
 out = {k: [] for k in ("time", "flux", "sap", "err", "column", "row", "sector", "bkg")}
 dumps = []
 for s in (3, 30, 97, 107, 108):

@@ -66,7 +66,9 @@ python analysis/persisting/examine.py
 `search` downloads the light curves, performs the real, inverted and injection passes,
 and writes `data/search_signals.csv.gz` and `results/search_stars.csv`. Use
 `search --resume` with the same sectors to reuse completed passes. `check` writes
-`results/search_checks.csv` with the held-out measurements. `examine.py` repeats the
+`results/search_checks.csv` with the held-out measurements. You can also run
+`python vet.py check` directly on the committed candidate and scored-detection tables,
+without rerunning the ranking. `examine.py` repeats the
 detailed checks on the five other signals that persisted. Some catalogue matches use live
 services; archive updates can change a fresh search. The included detection and score
 tables are the fixed inputs for the paper's ranking.

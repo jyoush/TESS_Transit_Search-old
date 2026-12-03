@@ -12,5 +12,4 @@ secrets.toml
 
 data/cache/
 data/shares/
-/results/search_detections.csv
 /results/search_check_controls.csv

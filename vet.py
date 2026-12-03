@@ -35,7 +35,7 @@ def download(args):
     tois = tess.tidy_tois(pd.read_csv(CATALOGUE))
     print(f"{len(tois)} TOIs on {tois.tic.nunique()} stars", flush=True)
     tess.fetch_all(tess.toi_sectors(tois), tess.sector_map(DATA / "tess_sectors.json"), cache)
-    table, _ = build(tois, cache)
+    table = build(tois, cache)
     table.to_csv(FEATURES, index=False, float_format="%.6g")
     print(f"{len(table)} TOIs with two-minute data; {int(table.label.notna().sum())} labelled")
 

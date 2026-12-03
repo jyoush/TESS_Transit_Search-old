@@ -4,8 +4,8 @@ from common import CAND, D, SEC, T, detrend, phase_time, window
 B = (10.75111, 3962.6010, 2.9 / 24)
 C = (19.60535, 3966.5919, 4.3 / 24)
 P, E, dur = CAND
-hide = window(*B, 1.0) | window(*C, 1.0) | window(P, E, dur, 1.5)
 other = window(*B, 1.0) | window(*C, 1.0)
+hide = other | window(P, E, dur, 1.5)
 res = {}
 
 
@@ -61,13 +61,7 @@ print(
     ),
 )
 for r in rows:
-    print(
-        "  n=%4d tc=%.2f s%3d pts=%3d depth=%5.0f+-%3.0f (%.1f sig) nearest dump %.2f d" % r[:4]
-        + ()
-        if False
-        else "  n=%4d tc=%.2f s%3d pts=%3d depth=%5.0f+-%3.0f  dump %.2f d"
-        % (r[0], r[1], r[2], r[3], r[4], r[5], r[6])
-    )
+    print("  n=%4d tc=%.2f s%3d pts=%3d depth=%5.0f+-%3.0f  dump %.2f d" % r)
 print(
     "positive transits %d/%d; >1sigma positive %d; deepest share of total signal %.2f"
     % (
