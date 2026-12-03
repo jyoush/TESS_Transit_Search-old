@@ -36,17 +36,49 @@ record of the original environments.
 ## Reproduce the survey and ranking
 
 The committed TESS Objects of Interest (TOI) catalogue and sector map are snapshots used
-by the study. The committed feature, detection and neural-score tables let you run the
-paper's ranking without retrieving light curves or retraining the neural network:
+by the study.
+
+### Replay the paper's 43 candidates
+
+From the repository root, use the committed `results/search_detections.csv` before
+running `vet.py rank`, which overwrites that file. This command keeps uncatalogued
+detections at or above the published real-signal cutoff and prints them in descending
+ranking score. It uses only the Python standard library and does not train a model.
+
+```sh
+python - <<'PY'
+import csv
+import sys
+
+with open("results/search_detections.csv", newline="") as f:
+    candidates = [row for row in csv.DictReader(f)
+                  if not row["catalogue"] and float(row["real_probability"]) >= 0.979787]
+candidates.sort(key=lambda row: float(row["score"]), reverse=True)
+
+columns = ("tic", "sample", "period", "epoch", "score")
+writer = csv.DictWriter(sys.stdout, fieldnames=columns, extrasaction="ignore")
+writer.writeheader()
+writer.writerows(candidates)
+PY
+```
+
+### Rerun the ranking
+
+The committed feature, detection and neural-score tables let you rerun the ranking
+without retrieving light curves or retraining the neural network:
 
 ```sh
 python vet.py rank
 ```
 
+`vet.py rank` retrains the ranking model. Differences between XGBoost builds can
+shift a few borderline candidates. A rerun on the frozen inputs gave 44 candidates,
+with TOI-266, an unconfirmed transit candidate, still ranked seventh.
+
 This regenerates `results/search_metrics.csv`, `results/search_recovery.csv`,
-`results/search_injections.csv` and `results/search_candidates.csv`. The threshold in
-the CSV is unrounded. The neural-score table is tied to the exact detection table; after
-regenerating detections, regenerate the neural scores before ranking.
+`results/search_injections.csv`, `results/search_candidates.csv` and
+`results/search_detections.csv`. The neural-score table is tied to the exact detection
+table; after regenerating detections, regenerate the neural scores before ranking.
 
 For an end-to-end run, start in a fresh checkout and allow substantial disk space and time
 for the MAST downloads and the search. Use the committed TOI features to preserve the
