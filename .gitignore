@@ -11,3 +11,5 @@ secrets.json
 secrets.toml
 
 data/cache/
+data/shares/
+/results/search_check_controls.csv

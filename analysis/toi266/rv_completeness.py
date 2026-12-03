@@ -135,6 +135,8 @@ def plot(report, path):
     fig.colorbar(colors, ax=ax, label="Recovery fraction", ticks=np.linspace(0, 1, 6))
     cut.semilogx(m, report["candidate_recovery_fraction"], "o-", ms=3.5, color="#395b75")
     cut.axvline(limit, color="#ad3c29", ls="--", lw=1, label="95% RV upper limit")
+    cut.scatter(limit, report["candidate_recovery_at_95_upper_limit"], s=65, marker="D",
+                color="#e9634b", edgecolor="white", zorder=3)
     for level in (0.5, 0.9):
         cut.axhline(level, color="0.55", ls=":", lw=0.8)
     cut.set(

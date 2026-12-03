@@ -10,7 +10,7 @@ import pandas as pd
 from astropy.io import fits
 
 from config import (BJD_OFFSET, FALSE_LABELS, LIGHT_CURVE_URL, MAX_SECTORS, PLANET_LABELS,
-                    SECTOR_SCRIPT_URL, TOI_URL)
+                    SECTOR_SCRIPT_URL)
 
 COLUMNS = {"TIC ID": "tic", "TOI": "toi", "TFOPWG Disposition": "disposition",
            "TESS Mag": "tmag", "Epoch (BJD)": "epoch_bjd", "Period (days)": "period",
@@ -20,7 +20,6 @@ COLUMNS = {"TIC ID": "tic", "TOI": "toi", "TFOPWG Disposition": "disposition",
            "Sectors": "sectors"}
 STAR_KEYS = ("TESSMAG", "TEFF", "LOGG", "RADIUS")  # tmag, teff, logg, rstar in file headers
 TARGET = re.compile(r"-s\d{4}-(\d{16})-\d{4}-s_lc\.fits")
-PATTERN = re.compile(r"tess(\d+)-s(\d{4})-\d{16}-(\d{4})-s_lc\.fits")
 
 
 def get(url, timeout=120, headers=None):
@@ -41,29 +40,9 @@ def tidy_tois(raw):
     return tois.sort_values("toi").reset_index(drop=True)
 
 
-def download_tois(path):
-    path.write_bytes(get(TOI_URL, timeout=300))
-    return pd.read_csv(path)
-
-
 def sector_map(path):
-    """Sector -> (file timestamp, spacecraft configuration id), cached as JSON."""
-    known = json.loads(path.read_text()) if path.exists() else {}
-    sector = max(map(int, known), default=0) + 1
-    while True:
-        try:
-            head = get(SECTOR_SCRIPT_URL.format(sector=sector), 60,
-                       {"Range": "bytes=0-600"}).decode("ascii", "replace")
-        except urllib.error.HTTPError as error:
-            if error.code == 404:
-                break
-            raise
-        match = PATTERN.search(head)
-        if not match:
-            break
-        known[str(sector)] = [match.group(1), match.group(3)]
-        sector += 1
-    path.write_text(json.dumps(known, indent=0))
+    """Sector -> (file timestamp, spacecraft configuration id) from the study snapshot."""
+    known = json.loads(path.read_text(encoding="utf-8"))
     return {int(k): tuple(v) for k, v in known.items()}
 
 

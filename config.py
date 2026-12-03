@@ -1,32 +1,4 @@
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class Simulation:
-    observation_days: float = 30.0
-    cadence_days: float = 1 / 48
-    period: float = 3.7
-    duration: float = 0.16
-    depth: float = 0.01
-    epoch: float = 0.7
-    baseline: float = 1.0
-
-
-DEFAULT = Simulation()
-NOISE_LEVELS = (0.001, 0.003, 0.006, 0.010, 0.015)
-BASELINE_NOISE = 0.003
-BASELINE_SEED = 42
-MIN_PERIOD = 1.0
-MAX_PERIOD = 8.0
-DURATIONS = (0.12, 0.16, 0.20)
-FREQUENCY_FACTOR = 1.0
-PERIOD_TOLERANCE = 0.05
-SENSITIVITY_TRIALS = 10
-CALIBRATION_TRIALS = 100
-EVALUATION_TRIALS = 100
-
 # Real TESS data and machine-learning vetting
-TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"
 SECTOR_SCRIPT_URL = ("https://archive.stsci.edu/missions/tess/download_scripts/sector/"
                      "tesscurl_sector_{sector}_lc.sh")
 LIGHT_CURVE_URL = ("https://archive.stsci.edu/missions/tess/tid/s{sector:04d}/{a}/{b}/{c}/{d}/"
